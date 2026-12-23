@@ -52,17 +52,28 @@
   video#camara.espejo { transform: scaleX(-1); }
   #cartel { position: absolute; left: 0; right: 0; top: 0; height: 46%; overflow: hidden; touch-action: none;
     background: linear-gradient(rgba(0,0,0,.74), rgba(0,0,0,.58) 85%, rgba(0,0,0,0)); padding-top: max(10px, env(safe-area-inset-top)); }
-  #texto { max-width: 680px; margin: 0 auto; padding: 0 22px 60vh; font-weight: 600; line-height: 1.38; text-shadow: 0 1px 3px #000; will-change: transform; }
+  #texto { max-width: 680px; margin: 0 auto; padding: 9vh 22px 60vh; font-weight: 600; line-height: 1.38; text-shadow: 0 1px 3px #000; will-change: transform; }
   #texto p { margin: 0 0 .7em; white-space: pre-wrap; }
   #texto .et { font-size: .5em; letter-spacing: .12em; text-transform: uppercase; color: #aab4ff; margin: 1.4em 0 .5em; font-weight: 700; }
   #texto .et:first-child { margin-top: .2em; }
   #texto .nota { display: none; color: #8ab4ff; font-style: italic; font-weight: 500; font-size: .72em; }
   #texto.conNotas .nota { display: inline; }
   #texto .vacio { color: var(--suave); font-weight: 500; font-size: .7em; }
+  #texto .aviso { color: var(--ambar); font-size: .66em; font-weight: 700; border-left: 3px solid var(--ambar); padding-left: 10px; }
   #controles { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 12px max(14px, env(safe-area-inset-bottom));
     display: flex; flex-direction: column; gap: 8px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.75)); }
   #controles .fila { justify-content: center; }
-  #controles button { min-width: 48px; background: rgba(40,40,52,.88); padding: 10px 12px; }
+  #controles button { min-width: 48px; min-height: 46px; background: rgba(40,40,52,.88); padding: 8px 12px; touch-action: manipulation; }
+  #controles button small { display: block; font-size: 10px; color: #c9c9d6; line-height: 1.2; }
+  #controles .fila { gap: 6px; }
+  #transporte button { flex: 1; max-width: 100px; font-size: 18px; }
+  #acciones button { min-width: 120px; min-height: 52px; font-size: 17px; }
+  #velo { color: #e4e4ee; }
+  #ajustes { flex-wrap: nowrap !important; }
+  #ajustes button { flex: 1; min-width: 0 !important; max-width: 90px; padding: 8px 4px !important; }
+  #despues { flex-wrap: nowrap !important; }
+  #despues button { flex: 1; min-width: 0 !important; font-size: 15px; line-height: 1.2; }
+  video#revision { height: calc(100% - 84px - env(safe-area-inset-bottom)); }
   #controles button.rojo { background: var(--rojo); }
   #controles button.principal { background: var(--acento); }
   #controles button.activo { outline: 2px solid var(--acento); }
@@ -75,7 +86,7 @@
   #subidas { top: 12px; left: 14px; right: 14px; border-radius: 12px; }
   #cuenta { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 120px; font-weight: 800; text-shadow: 0 2px 12px #000; pointer-events: none; }
   #error { padding: 24px; text-align: center; position: absolute; inset: 30% 0 auto; display: none; }
-  #velo { font-size: 13px; min-width: 74px; text-align: center; }
+  #velo { font-size: 13px; min-width: 56px; text-align: center; line-height: 1.2; }
   #revisionInfo { position: absolute; left: 12px; right: 12px; top: max(12px, env(safe-area-inset-top)); display: flex; flex-direction: column; gap: 8px; }
   #info { position: absolute; inset: 0; background: rgba(0,0,0,.92); padding: max(16px, env(safe-area-inset-top)) 18px 90px; overflow-y: auto; z-index: 5; }
   #info h3 { margin: 16px 0 4px; font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; }
@@ -133,16 +144,24 @@
   <div id="error"></div>
   <div id="info" class="escondido"></div>
   <div id="controles">
-    <div class="fila" id="ajustes">
-      <button data-a="lento">🐢</button><span id="velo"></span><button data-a="rapido">🐇</button>
-      <button data-a="chica">A−</button><button data-a="grande">A+</button>
+    <div class="fila escondido" id="extras">
       <button data-a="orient" id="bOrient">Vertical</button>
       <button data-a="modo" id="bModo">Todo</button>
       <button data-a="notas" id="bNotas">Notas</button>
-      <button data-a="info">ℹ</button>
-      <button data-a="camara">🔄</button>
-      <button data-a="arriba" title="Un poco atrás. Mantené apretado para ir al principio">↑</button>
+      <button data-a="info">ℹ Ficha</button>
+      <button data-a="camara">🔄 Cámara</button>
       <button data-a="encuadre">⛶</button>
+    </div>
+    <div class="fila" id="ajustes">
+      <button data-a="lento">−<small>más lento</small></button><span id="velo"></span><button data-a="rapido">+<small>más rápido</small></button>
+      <button data-a="chica">A−<small>letra</small></button><button data-a="grande">A+<small>letra</small></button>
+      <button data-a="mas" id="bMas">⋯<small>más</small></button>
+    </div>
+    <div class="fila" id="transporte">
+      <button data-a="inicio">⏮<small>inicio</small></button>
+      <button data-a="arriba">⏪<small>atrás</small></button>
+      <button data-a="pausa" id="bPausa">▶<small>practicar</small></button>
+      <button data-a="adelante">⏩<small>adelante</small></button>
     </div>
     <div class="fila" id="acciones">
       <button id="volver">Lista</button>
@@ -150,6 +169,7 @@
     </div>
     <div class="fila escondido" id="despues">
       <button id="descartar">Descartar toma</button>
+      <button id="repetir">Subir y repetir</button>
       <button class="principal" id="siguiente">Subir y seguir</button>
     </div>
   </div>
@@ -163,16 +183,20 @@ const LS = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const esperar = ms => new Promise(r => setTimeout(r, ms));
+const ES_ALE = /\/ale\/(?:index\.html)?$/.test(location.pathname);
+const NS = ES_ALE ? 'tpale' : 'tp2';
+const BASE = ES_ALE ? 'tp_ale' : 'tp_grabar';
+if (ES_ALE) { document.title = 'Teleprompter · Ale Yona'; document.querySelector('#config h1').textContent = 'Teleprompter · Ale Yona'; }
 const sinTildes = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
-let cfg = LS.get('tp2_cfg');
-let items = LS.get('tp2_items') || [];
-let hechos = LS.get('tp2_hechos') || {};
+let cfg = LS.get(NS + '_cfg');
+let items = LS.get(NS + '_items') || [];
+let hechos = LS.get(NS + '_hechos') || {};
 const esCelular = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700;
-let pref = Object.assign({ ppm: 130, letra: esCelular ? 28 : 32, modo: 'todo', notas: false, facing: 'user', llenar: false, orient: esCelular ? 'vertical' : 'horizontal' }, Object.assign({}, LS.get('tp2_pref2') || {}, { modo: 'todo' }));
+let pref = Object.assign({ ppm: 130, letra: esCelular ? 28 : 32, modo: 'todo', notas: false, facing: 'user', llenar: false, orient: esCelular ? 'vertical' : 'horizontal' }, Object.assign({}, LS.get(NS + '_pref2') || {}, { modo: 'todo' }));
 let actual = null;            // { item, guion }
 let stream = null, grabador = null, partes = [], animacion = null, desplazado = 0, ultimo = 0, inicio = 0, wake = null, contando = false;
-let relojId = null, medidaCamara = '', avisoCamara = '', largoArriba = false;
+let relojId = null, medidaCamara = '', avisoCamara = '';
 let tomaActual = null;        // la subida de la toma que se está revisando
 
 // ======================================================================= conexión con el script
@@ -204,7 +228,29 @@ async function llamar(accion, datos, post) {
 }
 
 // ======================================================================= leer el guion del Google Doc
-const TITULOS = ['reel', 'notas', 'inspiracion', 'formato', 'aclaraciones produccion', 'aclaraciones post produccion', 'guion'];
+const TITULOS = ['reel', 'notas', 'inspiracion', 'formato', 'aclaraciones produccion', 'aclaraciones post produccion', 'guion', 'caption', 'fuente de la prueba (no se graba)'];
+const RE_PARTE = /^\s*(Hook|Gancho|Problema|Soluci[oó]n|Prueba social|CTA)\s*:\s*(.*)$/i;
+// una línea TODA EN MAYÚSCULAS es una indicación para quien graba, no se dice
+const esAviso = l => { const t = l.trim(); return t.split(/\s+/).length >= 3 && /[A-ZÁÉÍÓÚÑ]{4,}/.test(t) && t === t.toUpperCase(); };
+
+function partirEnBloques(texto, post) {
+  const bloques = [];
+  texto.split(/\n/).forEach(l => {
+    let linea = l.trim();
+    if (!linea) return;
+    const m = linea.match(RE_PARTE);
+    if (m) { bloques.push({ t: 'et', x: m[1] }); linea = m[2].trim(); if (!linea) return; }
+    if (esAviso(linea)) {
+      bloques.push({ t: 'aviso', x: linea });
+      // «NOMBRAR 3 LIBROS»: los títulos están en las aclaraciones de edición
+      const lista = /NOMBRAR/.test(linea) && String(post || '').match(/cuando l[oa]s? nombra:\s*(.+)/i);
+      if (lista) bloques.push({ t: 'aviso', x: lista[1].split(/\s*\/\s*/).join('\n') });
+      return;
+    }
+    bloques.push({ t: 'p', x: linea });
+  });
+  return bloques;
+}
 
 function parseGuion(txt) {
   const lineas = String(txt || '').replace(/^﻿/, '').replace(/\r/g, '').split('\n');
@@ -216,7 +262,9 @@ function parseGuion(txt) {
     for (const m in idx) if (idx[m] > idx[n] && idx[m] < fin) fin = idx[m];
     return lineas.slice(idx[n] + 1, fin).join('\n').trim();
   };
-  const g = 'guion' in idx ? lineas.slice(idx.guion + 1) : lineas.slice();
+  let g = 'guion' in idx ? lineas.slice(idx.guion + 1) : lineas.slice();
+  const corte = g.findIndex(l => /^(caption|fuente de la prueba.*)$/.test(sinTildes(l).replace(/:$/, '')));
+  if (corte >= 0) g = g.slice(0, corte);   // el caption y la fuente no se dicen
   const reG = /^\s*(Principal|Variaci[oó]n\s*\d+(?:\s*[·\-–—]\s*[^:]+?)?)\s*:\s*(.*)$/i;
   const reM = /^\s*El cuerpo (?:arranca|empieza|comienza) en\s*:\s*(.*)$/i;
   let ganchos = [], marcador = '', cuerpoIni = -1, cur = null;
@@ -237,11 +285,14 @@ function parseGuion(txt) {
   } else {
     ganchos = [];   // sin el marcador no se sabe dónde termina cada gancho: se muestra todo junto
   }
-  const parrafos = cuerpo.join('\n').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const post = seccion('aclaraciones post produccion');
+  const porPartes = cuerpoIni < 0 && g.some(l => RE_PARTE.test(l) || esAviso(l));
+  const parrafos = porPartes ? partirEnBloques(g.join('\n'), post)
+    : cuerpo.join('\n').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
   return {
     ganchos: ganchos.map(h => ({ etiqueta: h.etiqueta, texto: h.partes.join('\n\n') })).filter(h => h.texto),
     cuerpo: parrafos,
-    info: { formato: seccion('formato'), inspiracion: seccion('inspiracion'), produccion: seccion('aclaraciones produccion'), post: seccion('aclaraciones post produccion') }
+    info: { formato: seccion('formato'), inspiracion: seccion('inspiracion'), produccion: seccion('aclaraciones produccion'), post }
   };
 }
 
@@ -258,7 +309,7 @@ function armarBloques(g, modo) {
   }
   if (modo !== 'ganchos' || !hayGanchos) {
     if (hayGanchos) b.push({ t: 'et', x: 'Cuerpo' });
-    (g.cuerpo || []).forEach(p => b.push({ t: 'p', x: p }));
+    (g.cuerpo || []).forEach(p => b.push(typeof p === 'string' ? { t: 'p', x: p } : p));
   }
   return b;
 }
@@ -268,10 +319,11 @@ const palabrasHabladas = b => b.filter(x => x.t === 'p')
 
 // ======================================================================= la lista
 const claveItem = it => it.fila + '|' + it.titulo;
+const grabado = it => hechos[claveItem(it)] || (it.grabado ? { n: it.grabado } : null);
 
 function pintarLista() {
   pintarSinSubir();
-  const pend = items.filter(it => !hechos[claveItem(it)]);
+  const pend = items.filter(it => !grabado(it));
   const hero = $('#hero'); hero.innerHTML = '';
   const proximo = pend[0];
   if (proximo) {
@@ -285,14 +337,14 @@ function pintarLista() {
     b.onclick = () => abrir(proximo);
     c.appendChild(b); hero.appendChild(c);
   } else if (items.length) {
-    const p = document.createElement('p'); p.className = 'ayuda'; p.textContent = 'Ya grabaste todos los videos de la lista desde este dispositivo. Los de abajo siguen en Grabar en la planilla.';
+    const p = document.createElement('p'); p.className = 'ayuda'; p.textContent = '🎉 Ya están todos grabados. Si querés repetir alguno, tocá «Otra vez».';
     hero.appendChild(p);
   }
   const resto = $('#resto'); resto.innerHTML = '';
   const orden = items.filter(it => it !== proximo);
   $('#tituloResto').classList.toggle('escondido', !orden.length);
   orden.forEach(it => {
-    const hecho = hechos[claveItem(it)];
+    const hecho = grabado(it);
     const d = document.createElement('div'); d.className = 'item' + (hecho ? ' hecho' : '');
     const n = document.createElement('div'); n.className = 'num'; n.textContent = hecho ? '' : '·';
     const nom = document.createElement('div'); nom.className = 'nombre'; nom.textContent = it.titulo;
@@ -308,13 +360,13 @@ async function cargarLista(silencioso) {
   if (!silencioso) $('#estadoLista').textContent = 'Buscando tus videos en la planilla…';
   try {
     const j = await llamar('proximos');
-    items = j.items; LS.set('tp2_items', items);
+    items = j.items; LS.set(NS + '_items', items);
     // los ✓ de filas que ya no están en Grabar se limpian
     const vivas = new Set(items.map(claveItem));
     Object.keys(hechos).forEach(k => { if (!vivas.has(k)) delete hechos[k]; });
-    LS.set('tp2_hechos', hechos);
-    const faltan = items.filter(it => !hechos[claveItem(it)]).length;
-    $('#estadoLista').textContent = `${items.length} video${items.length === 1 ? '' : 's'} en Grabar (te faltan ${faltan}). Actualizado a las ${new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
+    LS.set(NS + '_hechos', hechos);
+    const faltan = items.filter(it => !grabado(it)).length;
+    $('#estadoLista').textContent = `${items.length} video${items.length === 1 ? '' : 's'} (te faltan ${faltan}). Actualizado a las ${new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
     pintarLista();
     precargarGuiones();
   } catch (e) {
@@ -326,7 +378,7 @@ async function cargarLista(silencioso) {
 }
 
 // Guiones guardados en el dispositivo: se puede grabar aunque se corte internet
-const claveGuion = id => 'tp2_g_' + id;
+const claveGuion = id => NS + '_g_' + id;
 async function traerGuion(it, forzar) {
   if (!it.docId) throw new Error('esta fila no tiene el Google Doc del guion');
   const guardado = LS.get(claveGuion(it.docId));
@@ -337,8 +389,8 @@ async function traerGuion(it, forzar) {
 }
 async function precargarGuiones() {
   const vivos = new Set(items.map(i => i.docId).filter(Boolean));
-  try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.startsWith('tp2_g_') && !vivos.has(k.slice(6))) localStorage.removeItem(k); } } catch (e) {}
-  for (const it of items.filter(i => !hechos[claveItem(i)]).slice(0, 3)) {
+  try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.startsWith(NS + '_g_') && !vivos.has(k.slice(NS.length + 3))) localStorage.removeItem(k); } } catch (e) {}
+  for (const it of items.filter(i => !grabado(i)).slice(0, 10)) {
     if (!it.docId || LS.get(claveGuion(it.docId))) continue;
     try { await traerGuion(it, true); } catch (e) { return; }
   }
@@ -380,7 +432,7 @@ function prenderCamara() {
   return camaraEnCurso;
 }
 async function abrirCamara() {
-  const audio = { echoCancellation: true, noiseSuppression: true };
+  const audio = { echoCancellation: false, noiseSuppression: false, autoGainControl: true };   // voz sin el filtro de llamada: se limpia al editar
   const lista = restriccionesCamara(), quiereVertical = pref.orient === 'vertical';
   let elegido = null, respaldo = null;
   try {
@@ -461,6 +513,7 @@ function pintarTexto() {
   }
   bloques.forEach(b => {
     if (b.t === 'et') { const d = document.createElement('div'); d.className = 'et'; d.textContent = b.x; t.appendChild(d); return; }
+    if (b.t === 'aviso') { const d = document.createElement('p'); d.className = 'aviso'; d.textContent = b.x; t.appendChild(d); return; }
     const p = document.createElement('p');
     b.x.split(/(\[[^\]]*\])/).forEach(parte => {
       if (!parte) return;
@@ -498,30 +551,47 @@ function aplicarPref() {
   $('#texto').classList.toggle('conNotas', !!pref.notas);
   $('#grabar').classList.toggle('llenar', !!pref.llenar);
   $('#camara').classList.toggle('espejo', pref.facing === 'user');
-  LS.set('tp2_pref2', Object.assign({}, pref, { modo: 'todo' }));
+  LS.set(NS + '_pref2', Object.assign({}, pref, { modo: 'todo' }));
 }
 function reiniciarTexto() { desplazado = 0; $('#texto').style.transform = 'translateY(0)'; }
+function correrTexto(si) {
+  if (si && !animacion) { ultimo = 0; animacion = requestAnimationFrame(correr); }
+  if (!si && animacion) { cancelAnimationFrame(animacion); animacion = null; ultimo = 0; }
+  pintarPausa();
+}
+function pintarPausa() {
+  const b = $('#bPausa'), grabando = grabador_activo();
+  b.innerHTML = animacion ? '⏸<small>pausar</small>' : '▶<small>' + (grabando ? 'seguir' : 'practicar') + '</small>';
+  b.classList.toggle('activo', grabando && !animacion);
+}
+function mover(px) { desplazado = Math.min(maxDesplazo(), Math.max(0, desplazado + px)); aplicarDesplazo(); }
 function aplicarDesplazo() { $('#texto').style.transform = `translateY(${-desplazado}px)`; }
 function pxPorSegundo() {
   const t = $('#texto');
-  const alto = t.scrollHeight - (parseFloat(getComputedStyle(t).paddingBottom) || 0);
+  const cs = getComputedStyle(t), alto = t.scrollHeight - (parseFloat(cs.paddingBottom) || 0) - (parseFloat(cs.paddingTop) || 0);
   const pal = Math.max(1, actual && actual.guion ? palabrasHabladas(armarBloques(actual.guion, pref.modo)) : 1);
   return pref.ppm / 60 * (alto / pal);
 }
 function correr(t) {
   if (ultimo) desplazado += pxPorSegundo() * (t - ultimo) / 1000;
-  ultimo = t; aplicarDesplazo();
+  ultimo = t;
+  if (desplazado >= maxDesplazo()) { desplazado = maxDesplazo(); aplicarDesplazo(); animacion = null; ultimo = 0; pintarPausa(); return; }
+  aplicarDesplazo();
   animacion = requestAnimationFrame(correr);
 }
 function maxDesplazo() { const t = $('#texto'); return Math.max(0, t.scrollHeight - (parseFloat(getComputedStyle(t).paddingBottom) || 0)); }
 
-$('#ajustes').onclick = async e => {
+$('#controles').onclick = async e => {
   const b = e.target.closest('button'); const a = b && b.dataset.a; if (!a) return;
   if (a === 'lento') pref.ppm = Math.max(40, pref.ppm - 10);
   if (a === 'rapido') pref.ppm = Math.min(240, pref.ppm + 10);
   if (a === 'chica') pref.letra = Math.max(18, pref.letra - 2);
   if (a === 'grande') pref.letra = Math.min(64, pref.letra + 2);
-  if (a === 'arriba') { if (largoArriba) { largoArriba = false; return; } desplazado = Math.max(0, desplazado - Math.max(100, pxPorSegundo() * 6)); aplicarDesplazo(); }
+  if (a === 'arriba') mover(-Math.max(90, pxPorSegundo() * 5));
+  if (a === 'adelante') mover(Math.max(90, pxPorSegundo() * 5));
+  if (a === 'inicio') reiniciarTexto();
+  if (a === 'pausa') correrTexto(!animacion);
+  if (a === 'mas') $('#extras').classList.toggle('escondido');
   if (a === 'encuadre') pref.llenar = !pref.llenar;
   if (a === 'notas') pref.notas = !pref.notas;
   if (a === 'info') $('#info').classList.toggle('escondido');
@@ -530,12 +600,6 @@ $('#ajustes').onclick = async e => {
   if (a === 'camara' && !grabador_activo()) { pref.facing = pref.facing === 'user' ? 'environment' : 'user'; apagarCamara(); await prenderCamara(); }
   aplicarPref();
 };
-// ↑ vuelve unos 6 segundos de lectura; mantenerlo apretado lleva al principio
-(function () {
-  const b = document.querySelector('[data-a=arriba]'); let t = null;
-  b.addEventListener('pointerdown', () => { clearTimeout(t); t = setTimeout(() => { largoArriba = true; reiniciarTexto(); }, 700); });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => b.addEventListener(e, () => clearTimeout(t)));
-})();
 // Tocar el texto lo pausa/sigue mientras se graba; arrastrarlo lo mueve
 (function () {
   const c = $('#cartel'); let y0 = null, d0 = 0, arrastro = false;
@@ -546,10 +610,7 @@ $('#ajustes').onclick = async e => {
     if (arrastro) { desplazado = Math.min(maxDesplazo(), Math.max(0, d0 + (y0 - e.clientY))); aplicarDesplazo(); }
   });
   c.addEventListener('pointerup', () => {
-    if (y0 !== null && !arrastro && grabador_activo()) {
-      if (animacion) { cancelAnimationFrame(animacion); animacion = null; ultimo = 0; }
-      else animacion = requestAnimationFrame(correr);
-    }
+    if (y0 !== null && !arrastro) correrTexto(!animacion);
     y0 = null;
   });
   c.addEventListener('wheel', e => { e.preventDefault(); desplazado = Math.min(maxDesplazo(), Math.max(0, desplazado + e.deltaY)); aplicarDesplazo(); }, { passive: false });
@@ -565,6 +626,8 @@ function modo(m) {
   $('#acciones').classList.toggle('escondido', m === 'revision');
   $('#despues').classList.toggle('escondido', m !== 'revision');
   $('#ajustes').classList.toggle('escondido', m === 'revision');
+  $('#transporte').classList.toggle('escondido', m === 'revision');
+  $('#extras').classList.add('escondido');
   $('#cartel').classList.toggle('escondido', m === 'revision');
   $('#titulo').classList.toggle('escondido', m === 'revision');
   $('#duracion').classList.toggle('escondido', m !== 'listo');
@@ -587,28 +650,27 @@ async function alternarGrabacion() {
   if (grabador_activo()) { parar(false); return; }
   if (!(await prenderCamara())) return;
   $('#info').classList.add('escondido');
-  reiniciarTexto();
+  correrTexto(false); reiniciarTexto();
   contando = true; await cuentaRegresiva(); contando = false;
   if (!$('#grabar').classList.contains('activa')) return;
   partes = [];
   const tipo = tipoDeVideo();
   try {
-    grabador = new MediaRecorder(stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 12000000 } : undefined);
+    grabador = new MediaRecorder(stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 12000000, audioBitsPerSecond: 192000 } : undefined);
   } catch (e) { alert('Este navegador no puede grabar video: ' + e.message); return; }
   grabador.ondataavailable = e => { if (e.data && e.data.size) partes.push(e.data); };
   const g = grabador; g.onstop = () => terminado(g);
   g.start(1000);
-  inicio = Date.now(); ultimo = 0;
-  animacion = requestAnimationFrame(correr);
+  inicio = Date.now();
+  correrTexto(true);
   clearInterval(relojId);
   relojId = setInterval(() => { const s = Math.floor((Date.now() - inicio) / 1000); $('#reloj').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 500);
-  modo('grabando');
+  modo('grabando'); pintarPausa();
 }
 $('#rec').onclick = alternarGrabacion;
 
 function parar(descartar) {
-  if (animacion) { cancelAnimationFrame(animacion); animacion = null; }
-  ultimo = 0;
+  correrTexto(false);
   if (grabador_activo()) { grabador._descartar = descartar; grabador.stop(); }
 }
 
@@ -619,14 +681,14 @@ function nombreDeArchivo(it, n, ext) {
 }
 
 function terminado(g) {
-  clearInterval(relojId); if (animacion) { cancelAnimationFrame(animacion); animacion = null; } ultimo = 0;
+  clearInterval(relojId); correrTexto(false);
   if (g._descartar) { modo('listo'); return; }
   const tipo = (g.mimeType || tipoDeVideo() || 'video/mp4').split(';')[0];
   const blob = new Blob(partes, { type: tipo }); partes = [];
   if (blob.size < 2000) { alert('No se grabó nada. Probá de nuevo.'); modo('listo'); return; }
   const it = actual.item, k = claveItem(it);
-  const n = ((hechos[k] || {}).n || 0) + 1;
-  const u = encolar({ nombre: nombreDeArchivo(it, n, tipo.includes('mp4') ? 'mp4' : 'webm'), tipo, blob, titulo: it.titulo, clave: k, estado: 'revision' });
+  const n = Math.max((hechos[k] || {}).n || 0, it.grabado || 0) + 1;
+  const u = encolar({ nombre: nombreDeArchivo(it, n, tipo.includes('mp4') ? 'mp4' : 'webm'), tipo, blob, titulo: it.titulo, clave: k, docId: it.docId, estado: 'revision' });
   tomaActual = u;
   const v = $('#revision'); if (v.dataset.url) URL.revokeObjectURL(v.dataset.url);
   v.dataset.url = URL.createObjectURL(blob); v.src = v.dataset.url;
@@ -642,11 +704,16 @@ $('#descartar').onclick = () => {          // la toma se borra de este dispositi
 $('#siguiente').onclick = () => {
   if (tomaActual) confirmarSubida(tomaActual);
   liberarRevision();
-  const sig = items.find(it => !hechos[claveItem(it)]);
+  const sig = items.find(it => !grabado(it));
   if (sig) abrir(sig); else volverALista();
+};
+$('#repetir').onclick = () => {
+  if (tomaActual) confirmarSubida(tomaActual);
+  tomaActual = null; liberarRevision(); modo('listo'); reiniciarTexto(); pintarSubidas();
 };
 function volverALista() {
   if (grabador_activo()) return;
+  correrTexto(false);
   liberarRevision(); apagarCamara();
   try { wake && wake.release && wake.release(); } catch (e) {}
   actual = null; tomaActual = null;
@@ -677,7 +744,7 @@ const IDB = (() => {
   const abrir = () => new Promise((ok, mal) => {
     if (db) return ok(db);
     if (!window.indexedDB) return mal(new Error('sin IndexedDB'));
-    const r = indexedDB.open('tp_grabar', 1);
+    const r = indexedDB.open(BASE, 1);
     r.onupgradeneeded = () => { r.result.createObjectStore('meta', { keyPath: 'id' }); r.result.createObjectStore('videos'); };
     r.onsuccess = () => { db = r.result; db.onclose = () => { db = null; }; db.onversionchange = () => { db.close(); db = null; }; ok(db); };
     r.onerror = () => mal(r.error);
@@ -704,10 +771,10 @@ const IDB = (() => {
   };
 })();
 
-const metaDe = u => ({ clave: u.clave || null, id: u.id, nombre: u.nombre, tipo: u.tipo, tam: u.tam, sesion: u.sesion || null, subido: u.subido || 0, estado: u.estado, archivoId: u.archivoId || null, link: u.link || null, titulo: u.titulo });
+const metaDe = u => ({ clave: u.clave || null, docId: u.docId || null, id: u.id, nombre: u.nombre, tipo: u.tipo, tam: u.tam, sesion: u.sesion || null, subido: u.subido || 0, estado: u.estado, archivoId: u.archivoId || null, link: u.link || null, titulo: u.titulo });
 
-function encolar({ nombre, tipo, blob, titulo, clave, estado = 'espera' }) {
-  const u = { id: 'u' + Math.random().toString(36).slice(2, 10) + cola.length, nombre, tipo, blob, tam: blob.size, titulo, clave, subido: 0, pct: 0, estado, sesion: null };
+function encolar({ nombre, tipo, blob, titulo, clave, docId, estado = 'espera' }) {
+  const u = { id: 'u' + Math.random().toString(36).slice(2, 10) + cola.length, nombre, tipo, blob, tam: blob.size, titulo, clave, docId, subido: 0, pct: 0, estado, sesion: null };
   cola.push(u); IDB.guardar(metaDe(u), blob);
   if (estado === 'espera') procesarCola();
   return u;
@@ -716,7 +783,7 @@ function encolar({ nombre, tipo, blob, titulo, clave, estado = 'espera' }) {
 function confirmarSubida(u) {
   if (u.estado !== 'revision') return;
   u.estado = 'espera';
-  if (u.clave) { const h = hechos[u.clave] || { n: 0 }; h.n += 1; hechos[u.clave] = h; LS.set('tp2_hechos', hechos); }
+  if (u.clave) { const h = hechos[u.clave] || { n: 0 }; h.n += 1; hechos[u.clave] = h; LS.set(NS + '_hechos', hechos); }
   IDB.meta(metaDe(u)); procesarCola(); pintarSubidas();
 }
 function descartarToma(u) {
@@ -732,7 +799,7 @@ function pintarSinSubir() {
     const d = document.createElement('div'); d.className = 'item';
     const n = document.createElement('div'); n.className = 'nombre'; n.textContent = u.titulo;
     const sm = document.createElement('small'); sm.textContent = 'Toma grabada que todavía NO se subió'; n.appendChild(sm);
-    const bs = document.createElement('button'); bs.className = 'principal'; bs.textContent = 'Subir'; bs.onclick = () => { confirmarSubida(u); pintarSinSubir(); };
+    const bs = document.createElement('button'); bs.className = 'principal'; bs.textContent = 'Subir'; bs.onclick = () => { confirmarSubida(u); pintarSinSubir(); pintarLista(); };
     const bd = document.createElement('button'); bd.textContent = 'Descartar'; bd.onclick = () => descartarToma(u);
     d.append(n, bs, bd); c.appendChild(d);
   });
@@ -814,8 +881,30 @@ function terminarSubida(u, archivo) {
   u.estado = 'listo'; u.pct = 100; u.archivoId = archivo && archivo.id; u.link = archivo && archivo.link;
   u.blob = null; IDB.quitar(u.id);
   if (u.cancelado && u.archivoId) llamar('papelera', { id: u.archivoId }, true).catch(() => {});   // se descartó justo cuando terminaba
-  const hist = LS.get('tp2_hist') || []; hist.unshift({ nombre: u.nombre, link: u.link, id: u.archivoId }); LS.set('tp2_hist', hist.slice(0, 30));
+  const hist = LS.get(NS + '_hist') || []; hist.unshift({ nombre: u.nombre, link: u.link, id: u.archivoId }); LS.set(NS + '_hist', hist.slice(0, 30));
   if (u.estado === 'listo') cola = cola.filter(x => x !== u || x === tomaActual);
+  if (!u.cancelado && u.docId && u.archivoId) {
+    const marcas = LS.get(NS + '_marcas') || []; marcas.push({ docId: u.docId, archivoId: u.archivoId }); LS.set(NS + '_marcas', marcas);
+    anotarEnPlanilla();
+  }
+}
+
+// Las marcas quedan guardadas hasta que la planilla las recibe (aunque se corte internet)
+let anotando = false;
+async function anotarEnPlanilla() {
+  if (anotando || !cfg) return; anotando = true;
+  let anotadas = 0;
+  try {
+    for (;;) {
+      const marcas = LS.get(NS + '_marcas') || [];
+      if (!marcas.length) break;
+      const m = marcas[0];
+      try { await llamar('marcar', m, true); anotadas++; }
+      catch (e) { if (e.red || /tard|planilla|lock/i.test(e.message)) break; }   // se reintenta después
+      LS.set(NS + '_marcas', (LS.get(NS + '_marcas') || []).filter(x => x.archivoId !== m.archivoId));
+    }
+  } finally { anotando = false; }
+  if (anotadas && $('#lista').classList.contains('activa')) cargarLista(true);
 }
 
 let subiendo = false, lockSubida = null;
@@ -889,7 +978,7 @@ function pintarSubidas() {
 }
 function reintentar() { cola.forEach(u => { if (u.estado === 'fallo') { u.estado = 'espera'; u.error = null; } }); pintarSubidas(); procesarCola(); }
 $('#reintentar').onclick = reintentar;
-window.addEventListener('online', reintentar);
+window.addEventListener('online', () => { reintentar(); anotarEnPlanilla(); });
 window.addEventListener('beforeunload', e => { if (grabador_activo() || cola.some(u => u.estado === 'subiendo' || u.estado === 'espera' || u.estado === 'revision')) { e.preventDefault(); e.returnValue = ''; } });
 
 // Videos que quedaron sin subir la última vez (se cortó internet, se cerró la pestaña…)
@@ -908,31 +997,31 @@ function leerHash() {
   const s = normalizarScript(p.get('s')), k = (p.get('k') || '').trim();
   if (s && k) {
     const igual = cfg && cfg.s === s && cfg.k === k;
-    if (igual || !cfg || confirm('Este link trae otra conexión distinta de la que ya está guardada. ¿Reemplazarla?')) { cfg = { s, k }; LS.set('tp2_cfg', cfg); }
+    if (igual || !cfg || confirm('Este link trae otra conexión distinta de la que ya está guardada. ¿Reemplazarla?')) { cfg = { s, k }; LS.set(NS + '_cfg', cfg); }
   }
 }
 $('#cfgGuardar').onclick = async () => {
   const s = normalizarScript($('#cfgS').value), k = $('#cfgK').value.trim();
   if (!s || !k) { $('#cfgMsg').textContent = 'Faltan los dos datos.'; return; }
   cfg = { s, k }; $('#cfgMsg').textContent = 'Probando…';
-  try { await llamar('ping'); LS.set('tp2_cfg', cfg); iniciar(); }
-  catch (e) { cfg = LS.get('tp2_cfg'); $('#cfgMsg').textContent = 'No conectó (' + (e.message || e.name) + '). Revisá la dirección y la clave.'; }
+  try { await llamar('ping'); LS.set(NS + '_cfg', cfg); iniciar(); }
+  catch (e) { cfg = LS.get(NS + '_cfg'); $('#cfgMsg').textContent = 'No conectó (' + (e.message || e.name) + '). Revisá la dirección y la clave.'; }
 };
 $('#ajustesBtn').onclick = () => {
   const pend = cola.filter(u => u.estado !== 'listo').length;
   if (!confirm('¿Desconectar esta página de tu Google? Se borran de este dispositivo la conexión, los guiones guardados' + (pend ? ' y ' + pend + ' video(s) que todavía NO terminaron de subir' : '') + '.')) return;
-  try { Object.keys(localStorage).filter(k => k.startsWith('tp2_')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
-  try { indexedDB.deleteDatabase('tp_grabar'); } catch (e) {}
+  try { Object.keys(localStorage).filter(k => k.startsWith(NS + '_')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { indexedDB.deleteDatabase(BASE); } catch (e) {}
   cfg = null; items = []; hechos = {}; cola = []; iniciar();
 };
 $('#actualizar').onclick = () => cargarLista(false);
 
 function iniciar() {
   if (!cfg) { vista('#config'); return; }
-  vista('#lista'); pintarLista(); cargarLista(false); retomarPendientes();
+  vista('#lista'); pintarLista(); retomarPendientes(); anotarEnPlanilla().then(() => cargarLista(false));
 }
 if (esCelular) document.querySelector('[data-a=encuadre]').classList.add('escondido');
-window.__tp = { parseGuion, armarBloques, palabrasHabladas };   // para las pruebas
+window.__tp = { parseGuion, armarBloques, palabrasHabladas, items: () => items };   // para las pruebas
 leerHash();
 iniciar();
 </script>
