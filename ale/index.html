@@ -799,7 +799,7 @@ function pintarSinSubir() {
     const d = document.createElement('div'); d.className = 'item';
     const n = document.createElement('div'); n.className = 'nombre'; n.textContent = u.titulo;
     const sm = document.createElement('small'); sm.textContent = 'Toma grabada que todavía NO se subió'; n.appendChild(sm);
-    const bs = document.createElement('button'); bs.className = 'principal'; bs.textContent = 'Subir'; bs.onclick = () => { confirmarSubida(u); pintarSinSubir(); };
+    const bs = document.createElement('button'); bs.className = 'principal'; bs.textContent = 'Subir'; bs.onclick = () => { confirmarSubida(u); pintarSinSubir(); pintarLista(); };
     const bd = document.createElement('button'); bd.textContent = 'Descartar'; bd.onclick = () => descartarToma(u);
     d.append(n, bs, bd); c.appendChild(d);
   });
@@ -893,16 +893,18 @@ function terminarSubida(u, archivo) {
 let anotando = false;
 async function anotarEnPlanilla() {
   if (anotando || !cfg) return; anotando = true;
+  let anotadas = 0;
   try {
     for (;;) {
       const marcas = LS.get(NS + '_marcas') || [];
       if (!marcas.length) break;
       const m = marcas[0];
-      try { await llamar('marcar', m, true); }
+      try { await llamar('marcar', m, true); anotadas++; }
       catch (e) { if (e.red || /tard|planilla|lock/i.test(e.message)) break; }   // se reintenta después
       LS.set(NS + '_marcas', (LS.get(NS + '_marcas') || []).filter(x => x.archivoId !== m.archivoId));
     }
   } finally { anotando = false; }
+  if (anotadas && $('#lista').classList.contains('activa')) cargarLista(true);
 }
 
 let subiendo = false, lockSubida = null;
